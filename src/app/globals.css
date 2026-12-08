@@ -1,0 +1,925 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Yazı tipleri (kendi sunucumuzda, OFL) ───────────────────────── */
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/newsreader-latin-opsz-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/newsreader-latin-ext-opsz-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/newsreader-latin-opsz-italic.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/newsreader-latin-ext-opsz-italic.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("/fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("/fonts/schibsted-grotesk-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("/fonts/schibsted-grotesk-latin-wght-italic.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("/fonts/schibsted-grotesk-latin-ext-wght-italic.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Yazı tipi yüklenirken düzen kaymasını azaltan yerel yedekler */
+@font-face {
+  font-family: "Newsreader Fallback";
+  src: local("Georgia"), local("Times New Roman");
+  size-adjust: 96%;
+  ascent-override: 92%;
+  descent-override: 26%;
+}
+@font-face {
+  font-family: "Schibsted Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Roboto");
+  size-adjust: 101%;
+  ascent-override: 94%;
+  descent-override: 24%;
+}
+
+/* ───────────────────────── Tasarım belirteçleri ───────────────────────── */
+:root {
+  --paper: #f5f0e6;
+  --paper-2: #eee7da;
+  --paper-3: #e5dccb;
+  --ink: #1a1814;
+  --ink-2: #4a453d;
+  --ink-3: #6b645a;
+  --rule: #d9d0bf;
+  --navy: #16264a;
+  --navy-2: #0f1b36;
+  --navy-ink: #e9e2d2;
+  --bronze: #86602e;
+  --bronze-bright: #b0844a;
+  --wash: rgb(134 96 46 / 0.08);
+  --danger: #8f2d1f;
+  --success: #2f5b3a;
+  --grain-opacity: 0.045;
+  --reader-size: 1.125rem;
+  /* Yönetim grafikleri (doğrulanmış: yüzeye karşıtlık ≥ 3:1, kroma ≥ 0.1) */
+  --chart: #2f5aa8;
+  --chart-hover: #244a8f;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --paper: #0e1422;
+  --paper-2: #141c2d;
+  --paper-3: #1c2539;
+  --ink: #ece5d6;
+  --ink-2: #bdb4a3;
+  --ink-3: #9a9282;
+  --rule: #2a3348;
+  --navy: #9fb2d6;
+  --navy-2: #0a0f1a;
+  --navy-ink: #ece5d6;
+  --bronze: #c79a57;
+  --bronze-bright: #d2a866;
+  --wash: rgb(199 154 87 / 0.1);
+  --danger: #e08a77;
+  --success: #8cc49b;
+  --grain-opacity: 0.03;
+  --chart: #5b82d6;
+  --chart-hover: #7a9be2;
+  color-scheme: dark;
+}
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-paper-3: var(--paper-3);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-rule: var(--rule);
+  --color-navy: var(--navy);
+  --color-navy-2: var(--navy-2);
+  --color-navy-ink: var(--navy-ink);
+  --color-bronze: var(--bronze);
+  --color-bronze-bright: var(--bronze-bright);
+  --color-wash: var(--wash);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+
+  --font-serif: "Newsreader", "Newsreader Fallback", Georgia, "Times New Roman", serif;
+  --font-sans: "Schibsted Grotesk", "Schibsted Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, Arial, sans-serif;
+
+  --ease-editorial: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --breakpoint-xs: 26rem;
+}
+
+/* ───────────────────────── Temel katman ───────────────────────── */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "kern", "liga", "calt";
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100dvh;
+  }
+  /* Kâğıt dokusu: çok hafif, baskı hissi veren gren */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--bronze-bright) 35%, transparent);
+    color: var(--ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--bronze);
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  img,
+  svg {
+    display: block;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+  hr {
+    border-color: var(--rule);
+  }
+}
+
+/* ───────────────────────── Bileşen katmanı ───────────────────────── */
+@layer components {
+  .container-kb {
+    width: 100%;
+    max-width: 84rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.125rem, 4vw, 2.5rem);
+  }
+  .container-narrow {
+    width: 100%;
+    max-width: 46rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.125rem, 4vw, 2rem);
+  }
+
+  .kicker {
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    line-height: 1.2;
+    font-weight: 650;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--bronze);
+  }
+  .meta {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    letter-spacing: 0.01em;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .display-xl {
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 5.6vw, 5.4rem);
+    line-height: 0.98;
+    letter-spacing: -0.022em;
+    font-weight: 450;
+    font-variation-settings: "opsz" 72;
+  }
+  .display-l {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 3.8vw, 3.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.018em;
+    font-weight: 460;
+    font-variation-settings: "opsz" 72;
+  }
+  .title-m {
+    font-family: var(--font-serif);
+    font-size: clamp(1.35rem, 1.9vw, 1.75rem);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    font-weight: 500;
+    font-variation-settings: "opsz" 48;
+  }
+  .title-s {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    line-height: 1.18;
+    letter-spacing: -0.005em;
+    font-weight: 520;
+    font-variation-settings: "opsz" 24;
+  }
+  .dek {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 380;
+    color: var(--ink-2);
+    font-variation-settings: "opsz" 24;
+  }
+
+  /* Başlık altı çizgisi: satır satır, akışkan */
+  .link-title {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 92%;
+    background-repeat: no-repeat;
+    transition: background-size 0.55s var(--ease-editorial);
+  }
+  .group:hover .link-title,
+  .group:focus-visible .link-title,
+  a:hover > .link-title {
+    background-size: 100% 1px;
+  }
+  .img-zoom {
+    overflow: hidden;
+    background: var(--paper-2);
+  }
+  .img-zoom img {
+    transition: transform 1.4s var(--ease-editorial);
+  }
+  .group:hover .img-zoom img {
+    transform: scale(1.028);
+  }
+
+  .rule-double {
+    border-top: 3px double var(--ink);
+  }
+  .rule-hair {
+    border-top: 1px solid var(--rule);
+  }
+  .rule-ink {
+    border-top: 1px solid var(--ink);
+  }
+
+  .link-inline {
+    color: var(--navy);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, var(--navy) 40%, transparent);
+    transition: color 0.2s, text-decoration-color 0.2s;
+  }
+  .link-inline:hover {
+    color: var(--bronze);
+    text-decoration-color: var(--bronze);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    padding: 0.8rem 1.2rem;
+    border: 1px solid var(--ink);
+    transition:
+      background-color 0.25s,
+      color 0.25s,
+      border-color 0.25s,
+      transform 0.15s;
+    white-space: nowrap;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--navy);
+    border-color: var(--navy);
+  }
+  [data-theme="dark"] .btn-primary:hover:not(:disabled) {
+    background: var(--bronze-bright);
+    border-color: var(--bronze-bright);
+    color: var(--navy-2);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .btn-quiet {
+    border-color: transparent;
+    background: transparent;
+    color: var(--ink-2);
+    padding-inline: 0.6rem;
+  }
+  .btn-quiet:hover:not(:disabled) {
+    color: var(--ink);
+    background: var(--paper-2);
+  }
+  .btn-danger {
+    border-color: var(--danger);
+    color: var(--danger);
+    background: transparent;
+  }
+  .btn-danger:hover:not(:disabled) {
+    background: var(--danger);
+    color: var(--paper);
+  }
+  .btn-sm {
+    padding: 0.55rem 0.85rem;
+    font-size: 0.8rem;
+  }
+
+  .field-label {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    margin-bottom: 0.45rem;
+  }
+  .field-input {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--ink-3);
+    padding: 0.7rem 0.1rem;
+    color: var(--ink);
+    font-size: 1rem;
+    border-radius: 0;
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+  .field-input::placeholder {
+    color: var(--ink-3);
+    opacity: 0.8;
+  }
+  .field-input:focus {
+    outline: none;
+    border-bottom-color: var(--bronze);
+    background: var(--wash);
+  }
+  .field-input[aria-invalid="true"] {
+    border-bottom-color: var(--danger);
+  }
+  .field-box {
+    width: 100%;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 0.7rem 0.85rem;
+    color: var(--ink);
+    font-size: 0.95rem;
+    border-radius: 0;
+    transition: border-color 0.2s;
+  }
+  .field-box:focus {
+    outline: none;
+    border-color: var(--bronze);
+  }
+  .field-error {
+    margin-top: 0.4rem;
+    font-size: 0.8rem;
+    color: var(--danger);
+  }
+  .field-hint {
+    margin-top: 0.4rem;
+    font-size: 0.78rem;
+    color: var(--ink-3);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 550;
+    padding: 0.38rem 0.7rem;
+    border: 1px solid var(--rule);
+    color: var(--ink-2);
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .chip:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  .chip[aria-pressed="true"],
+  .chip[aria-current="true"],
+  .chip[data-active="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .skeleton {
+    background: linear-gradient(90deg, var(--paper-2) 25%, var(--paper-3) 50%, var(--paper-2) 75%);
+    background-size: 200% 100%;
+    animation: kb-shimmer 1.5s ease-in-out infinite;
+  }
+
+  .numeral {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--bronze);
+    font-variation-settings: "opsz" 72;
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Gece bantları (Felsefe, Evren) */
+  .band-night {
+    --paper: #0f1b36;
+    --paper-2: #16264a;
+    --paper-3: #1d2f59;
+    --ink: #efe8d9;
+    --ink-2: #c9c0ae;
+    --ink-3: #a39b8a;
+    --rule: #2d3e66;
+    --bronze: #d2a866;
+    --navy: #b9c7e3;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  [data-theme="dark"] .band-night {
+    --paper: #0a1020;
+    --paper-2: #111a2e;
+  }
+  .starfield {
+    background-image:
+      radial-gradient(1px 1px at 12% 18%, rgb(255 255 255 / 0.55), transparent 60%),
+      radial-gradient(1px 1px at 68% 12%, rgb(255 255 255 / 0.45), transparent 60%),
+      radial-gradient(1.5px 1.5px at 82% 64%, rgb(240 210 160 / 0.6), transparent 60%),
+      radial-gradient(1px 1px at 34% 72%, rgb(255 255 255 / 0.4), transparent 60%),
+      radial-gradient(1px 1px at 52% 38%, rgb(255 255 255 / 0.35), transparent 60%),
+      radial-gradient(1px 1px at 91% 30%, rgb(255 255 255 / 0.45), transparent 60%),
+      radial-gradient(1px 1px at 5% 85%, rgb(255 255 255 / 0.4), transparent 60%),
+      radial-gradient(1.2px 1.2px at 24% 44%, rgb(240 210 160 / 0.45), transparent 60%);
+    background-size: 640px 420px;
+  }
+}
+
+/* ───────────────────────── Makale gövdesi ───────────────────────── */
+@layer components {
+  .prose-kb {
+    font-family: var(--font-sans);
+    font-size: var(--reader-size);
+    line-height: 1.72;
+    color: var(--ink);
+    counter-reset: kb-section kb-figure;
+    hyphens: manual;
+    overflow-wrap: break-word;
+  }
+  [data-reader-font="serif"] .prose-kb {
+    font-family: var(--font-serif);
+    font-size: calc(var(--reader-size) * 1.06);
+    line-height: 1.66;
+    font-variation-settings: "opsz" 16;
+  }
+  .prose-kb > * + * {
+    margin-top: 1.2em;
+  }
+  .prose-kb > p:first-child::first-letter {
+    float: left;
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: 4.15em;
+    line-height: 0.82;
+    padding: 0.07em 0.1em 0 0;
+    margin-top: 0.02em;
+    color: var(--bronze);
+    font-variation-settings: "opsz" 72;
+  }
+  .prose-kb h2 {
+    counter-increment: kb-section;
+    font-size: 1.62em;
+    line-height: 1.15;
+    letter-spacing: -0.012em;
+    margin-top: 2.3em;
+    margin-bottom: -0.2em;
+    font-variation-settings: "opsz" 48;
+  }
+  .prose-kb h2::before {
+    content: "§ " counter(kb-section, upper-roman);
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.42em;
+    font-weight: 650;
+    letter-spacing: 0.18em;
+    color: var(--bronze);
+    margin-bottom: 0.7em;
+  }
+  .prose-kb h3 {
+    font-style: italic;
+    font-size: 1.28em;
+    line-height: 1.25;
+    margin-top: 1.9em;
+    margin-bottom: -0.35em;
+    font-variation-settings: "opsz" 32;
+  }
+  .prose-kb a {
+    color: var(--navy);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    text-decoration-color: color-mix(in srgb, var(--navy) 45%, transparent);
+  }
+  .prose-kb a:hover {
+    color: var(--bronze);
+    text-decoration-color: currentColor;
+  }
+  .prose-kb strong {
+    font-weight: 650;
+  }
+  .prose-kb ul,
+  .prose-kb ol {
+    padding-left: 1.4em;
+  }
+  .prose-kb ul > li {
+    list-style: none;
+    position: relative;
+  }
+  .prose-kb ul > li::before {
+    content: "";
+    position: absolute;
+    left: -1.05em;
+    top: 0.78em;
+    width: 0.45em;
+    height: 1px;
+    background: var(--bronze);
+  }
+  .prose-kb ol > li {
+    list-style: decimal;
+  }
+  .prose-kb ol > li::marker {
+    color: var(--bronze);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .prose-kb li + li {
+    margin-top: 0.45em;
+  }
+  .prose-kb li > p {
+    margin: 0;
+  }
+  .prose-kb blockquote {
+    position: relative;
+    margin-block: 2.2em;
+    padding: 0.2em 0 0 2.1em;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.24em;
+    line-height: 1.45;
+    color: var(--ink);
+    font-variation-settings: "opsz" 36;
+  }
+  .prose-kb blockquote::before {
+    content: "\201C";
+    position: absolute;
+    left: -0.06em;
+    top: -0.18em;
+    font-size: 3.2em;
+    line-height: 1;
+    color: var(--bronze);
+    font-style: normal;
+  }
+  .prose-kb blockquote p + p {
+    margin-top: 0.6em;
+  }
+  .prose-kb blockquote cite {
+    display: block;
+    margin-top: 0.9em;
+    font-family: var(--font-sans);
+    font-style: normal;
+    font-size: 0.62em;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .prose-kb blockquote cite::before {
+    content: "— ";
+  }
+  .prose-kb aside[data-callout] {
+    position: relative;
+    margin-block: 2.2em;
+    padding: 1.3em 1.4em 1.35em;
+    background: var(--paper-2);
+    border-top: 1px solid var(--ink);
+    font-size: 0.92em;
+    line-height: 1.62;
+  }
+  .prose-kb aside[data-callout]::before {
+    display: block;
+    margin-bottom: 0.75em;
+    font-family: var(--font-sans);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--bronze);
+    content: "Bilgi kutusu";
+  }
+  .prose-kb aside[data-callout="tanim"]::before {
+    content: "Tanım";
+  }
+  .prose-kb aside[data-callout="not"]::before {
+    content: "Editörün notu";
+  }
+  .prose-kb aside[data-callout="uyari"]::before {
+    content: "Dikkat";
+  }
+  .prose-kb aside[data-callout="deney"]::before {
+    content: "Kendiniz deneyin";
+  }
+  .prose-kb aside[data-callout] > * + * {
+    margin-top: 0.75em;
+  }
+  .prose-kb aside[data-callout] > p:first-child > strong:only-child {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 1.22em;
+    font-weight: 560;
+    line-height: 1.25;
+  }
+  .prose-kb figure {
+    counter-increment: kb-figure;
+    margin-block: 2.4em;
+  }
+  @media (min-width: 64rem) {
+    .prose-kb figure {
+      margin-inline: -4rem;
+    }
+  }
+  .prose-kb figure img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+    background: var(--paper-2);
+  }
+  .prose-kb figcaption {
+    margin-top: 0.75em;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--ink-3);
+  }
+  .prose-kb figcaption::before {
+    content: "Şekil " counter(kb-figure) ". ";
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+  .prose-kb .table-wrap {
+    margin-block: 2em;
+    overflow-x: auto;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+  .prose-kb table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-sans);
+    font-size: 0.84em;
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+  }
+  .prose-kb th {
+    text-align: left;
+    font-weight: 650;
+    font-size: 0.86em;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    padding: 0.85em 0.9em 0.7em;
+    border-bottom: 1px solid var(--ink-3);
+    vertical-align: bottom;
+  }
+  .prose-kb td {
+    padding: 0.75em 0.9em;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  .prose-kb tr:last-child td {
+    border-bottom: 0;
+  }
+  .prose-kb td:first-child,
+  .prose-kb th:first-child {
+    padding-left: 0;
+  }
+  .prose-kb sup.fn-ref {
+    font-family: var(--font-sans);
+    font-size: 0.62em;
+    font-weight: 700;
+    line-height: 0;
+    margin-left: 0.08em;
+  }
+  .prose-kb sup.fn-ref a {
+    text-decoration: none;
+    color: var(--bronze);
+    padding: 0 0.12em;
+  }
+  .prose-kb hr {
+    border: 0;
+    height: 1.2em;
+    margin-block: 2.6em;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 12'%3E%3Cg fill='%23b0844a'%3E%3Cpath d='M6 0l1.6 4.4L12 6 7.6 7.6 6 12 4.4 7.6 0 6l4.4-1.6z'/%3E%3Cpath d='M42 0l1.6 4.4L48 6l-4.4 1.6L42 12l-1.6-4.4L36 6l4.4-1.6z'/%3E%3Cpath d='M78 0l1.6 4.4L84 6l-4.4 1.6L78 12l-1.6-4.4L72 6l4.4-1.6z'/%3E%3C/g%3E%3C/svg%3E")
+      center / 5.25rem 0.75rem no-repeat;
+  }
+  .prose-kb code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.86em;
+    background: var(--paper-2);
+    padding: 0.1em 0.35em;
+  }
+  .prose-kb mark {
+    background: color-mix(in srgb, var(--bronze-bright) 28%, transparent);
+    color: inherit;
+    padding: 0 0.1em;
+  }
+}
+
+@keyframes kb-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body::before,
+  header,
+  footer,
+  [data-print="hide"] {
+    display: none !important;
+  }
+  .prose-kb {
+    font-size: 11pt;
+  }
+}
+
+/* ───────────────────────── Zengin metin editörü (yönetim) ───────────────────────── */
+@layer components {
+  .kb-editor p.is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    float: left;
+    height: 0;
+    pointer-events: none;
+    color: var(--ink-3);
+    font-style: italic;
+  }
+  .kb-editor > p.is-editor-empty:first-child::first-letter {
+    float: none;
+    font: inherit;
+    color: inherit;
+    padding: 0;
+    margin: 0;
+  }
+  .kb-editor sup[data-fn] {
+    font-family: var(--font-sans);
+    font-size: 0.62em;
+    font-weight: 700;
+    color: var(--bronze);
+    background: var(--wash);
+    padding: 0 0.25em;
+    margin-left: 0.08em;
+    cursor: default;
+  }
+  .kb-editor .ProseMirror-selectednode {
+    outline: 2px solid var(--bronze);
+    outline-offset: 2px;
+  }
+  .kb-editor .tableWrapper {
+    overflow-x: auto;
+    margin-block: 2em;
+  }
+  .kb-editor td,
+  .kb-editor th {
+    position: relative;
+    min-width: 4rem;
+    outline: 1px dashed var(--rule);
+    outline-offset: -1px;
+  }
+  .kb-editor .selectedCell {
+    background: var(--wash);
+  }
+  .kb-editor a {
+    cursor: text;
+  }
+}
+
+@layer components {
+  .prose-kb.no-dropcap > p:first-child::first-letter {
+    float: none;
+    font: inherit;
+    color: inherit;
+    padding: 0;
+    margin: 0;
+  }
+}

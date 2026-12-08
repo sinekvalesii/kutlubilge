@@ -1,0 +1,36 @@
+# bağımlılıklar
+/node_modules
+/.pnp
+.pnp.*
+
+# derleme çıktıları
+/.next/
+/out/
+/build
+*.tsbuildinfo
+next-env.d.ts
+
+# ortam değişkenleri (gizli anahtarlar asla depoya girmez)
+.env
+.env*.local
+.env.development
+.env.production
+
+# sistem ve editör
+.DS_Store
+*.pem
+.vscode/*
+!.vscode/extensions.json
+.idea
+
+# günlükler
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# vercel
+.vercel
+
+# yerel test çıktıları
+/e2e/.output
+/screenshots
